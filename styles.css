@@ -1,0 +1,881 @@
+/* ==========================================================================
+   PROFESSIONALS SUMMIT 2026 — LUXURY STATIONERY SUITE STYLESHEET
+   ========================================================================== */
+
+:root {
+  /* Walnut Woodgrain Backdrop */
+  --walnut-light: #2B1B12;
+  --walnut-mid: #23150E;
+  --walnut-dark: #1C110B;
+
+  /* Midnight-Navy Velvet Envelope */
+  --navy-velvet-top: #152B47;
+  --navy-velvet: #0F1F33;
+  --navy-velvet-deep: #091320;
+
+  /* Antique Gold & Crimson Ribbon */
+  --gold-antique: #C9A24B;
+  --gold-bright: #E6C675;
+  --gold-deep: #8F6C22;
+  --crimson-ribbon: #8E1B24;
+
+  /* Ivory Cotton Paper & Typography */
+  --ivory-paper: #FAF6EE;
+  --ivory-warm: #F3ECE0;
+  --charcoal-ink: #1E1C1A;
+  --slate-ink: #4A453E;
+  --muted-ink: #6E675D;
+  --border-gold: rgba(201, 162, 75, 0.38);
+
+  /* Fonts */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Great Vibes', 'Pinyon Script', cursive;
+
+  /* Choreography Curve */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  color: var(--charcoal-ink);
+  background-color: var(--walnut-dark);
+  /* Organic Walnut Woodgrain + Radial Depth */
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(68, 43, 28, 0.45) 0%, transparent 65%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      rgba(0, 0, 0, 0.06) 2px,
+      rgba(0, 0, 0, 0.06) 7px
+    ),
+    linear-gradient(165deg, var(--walnut-light) 0%, var(--walnut-mid) 48%, var(--walnut-dark) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.state-sealed {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.walnut-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at center, transparent 42%, rgba(10, 6, 3, 0.72) 100%);
+}
+
+/* ==========================================================================
+   DISCREET SOUND TOGGLE
+   ========================================================================== */
+
+.sound-toggle-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  background: rgba(15, 31, 51, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #EFE5CE;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--gold-antique);
+  background: rgba(15, 31, 51, 0.95);
+  transform: translateY(-1px);
+}
+
+.sound-toggle-btn .sound-on {
+  display: none;
+}
+
+.sound-toggle-btn[aria-pressed="true"] .sound-off {
+  display: none;
+}
+
+.sound-toggle-btn[aria-pressed="true"] .sound-on {
+  display: inline-block;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   STAGE 1: MIDNIGHT-NAVY VELVET ENVELOPE & EMBOSSED GOLD WAX SEAL
+   ========================================================================== */
+
+.envelope-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  transition: opacity 0.85s var(--ease-luxury), visibility 0.85s ease;
+}
+
+.envelope-scene.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-header-note {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.envelope-scene.is-opening .envelope-header-note {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.envelope-org-tag {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.35rem;
+}
+
+.envelope-prelude-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 500;
+  font-style: italic;
+  color: #F7EFE0;
+  letter-spacing: 0.02em;
+}
+
+/* 3D Perspective Envelope Container */
+.envelope-wrapper {
+  position: relative;
+  width: min(580px, 92vw);
+  height: clamp(320px, 56vw, 375px);
+  perspective: 1600px;
+  transition: transform 1.2s var(--ease-luxury), opacity 0.9s var(--ease-luxury);
+}
+
+.envelope-scene.is-opening .envelope-wrapper {
+  transform: translateY(38px) scale(0.95);
+}
+
+/* Midnight-Navy Velvet Base with Subtle Nap Micro-Texture */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.045) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      rgba(0, 0, 0, 0.08) 1px,
+      rgba(0, 0, 0, 0.08) 3px
+    ),
+    linear-gradient(145deg, var(--navy-velvet-top) 0%, var(--navy-velvet) 55%, var(--navy-velvet-deep) 100%);
+  box-shadow:
+    0 32px 75px rgba(0, 0, 0, 0.72),
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.28);
+  z-index: 1;
+}
+
+/* Ivory Cotton Card Preview Inside Pocket (Glides Upward at 0.8s–1.6s) */
+.card-preview-peek {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  bottom: 8%;
+  background: var(--ivory-paper);
+  border-radius: 8px;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem;
+  transform: translateY(0) scale(0.98);
+  transition: transform 1.1s var(--ease-luxury) 0.75s, box-shadow 1.1s var(--ease-luxury) 0.75s;
+}
+
+.peek-ribbon {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 14px;
+  height: 44px;
+  background: linear-gradient(90deg, var(--crimson-ribbon) 0%, var(--crimson-ribbon) 70%, var(--gold-antique) 70%, var(--gold-antique) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.peek-edition {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--crimson-ribbon);
+  margin-bottom: 0.35rem;
+}
+
+.peek-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.7vw, 1.55rem);
+  font-weight: 700;
+  color: var(--charcoal-ink);
+  letter-spacing: 0.04em;
+}
+
+.peek-sub {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold-deep);
+  margin-top: 0.25rem;
+}
+
+.peek-date {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--slate-ink);
+  margin-top: 0.5rem;
+}
+
+.envelope-scene.is-opening .card-preview-peek {
+  transform: translateY(-48%) scale(1.03);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Velvet Envelope Pocket Flaps */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 -4px 10px rgba(0, 0, 0, 0.32));
+}
+
+.envelope-pocket-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Top Triangular Velvet Flap (Rotates 180deg Backward) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+  transition: transform 0.78s var(--ease-luxury) 0.28s;
+}
+
+.envelope-flap.is-tucked {
+  z-index: 2;
+}
+
+.envelope-scene.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Embossed Antique-Gold Wax Seal Trigger */
+.wax-seal-btn {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0;
+  transition: transform 0.38s var(--ease-luxury), opacity 0.36s ease;
+}
+
+.wax-seal-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+.seal-halo {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: haloBreathe 3s ease-in-out infinite;
+}
+
+.wax-seal-medallion {
+  width: 126px;
+  height: 126px;
+  display: block;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.58));
+  transition: transform 0.32s var(--ease-luxury), filter 0.32s ease;
+}
+
+.wax-seal-btn:hover .wax-seal-medallion {
+  transform: scale(1.06);
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.68));
+}
+
+.seal-shimmer-circle {
+  animation: goldShimmerPulse 3.4s ease-in-out infinite;
+}
+
+.seal-prompt-label {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #F6EAD2;
+  background: rgba(9, 19, 32, 0.86);
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  padding: 0.44rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.wax-seal-btn:hover .seal-prompt-label {
+  background: rgba(15, 31, 51, 0.98);
+  border-color: var(--gold-bright);
+}
+
+/* Stage 1 (0.0s – 0.4s): Clean Seal Release Without Overlapping Letter */
+.envelope-scene.is-opening .wax-seal-btn {
+  opacity: 0;
+  transform: translate(-50%, -64%) scale(0.82);
+  pointer-events: none;
+}
+
+@keyframes haloBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+}
+
+@keyframes goldShimmerPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.75; }
+}
+
+/* ==========================================================================
+   STAGE 2: OPENED IVORY COTTON-PAPER INVITATION SHOWCASE
+   ========================================================================== */
+
+.invitation-showcase {
+  position: relative;
+  z-index: 10;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 3.5rem;
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  visibility: hidden;
+  transition:
+    opacity 1.05s var(--ease-luxury),
+    transform 1.05s var(--ease-luxury),
+    visibility 1.05s ease;
+}
+
+.invitation-showcase.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+/* Warm Ivory Cotton-Paper Card */
+.cotton-card {
+  position: relative;
+  background-color: var(--ivory-paper);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.75) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(130, 110, 80, 0.018) 0px,
+      rgba(130, 110, 80, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #FCF9F2 0%, var(--ivory-paper) 55%, var(--ivory-warm) 100%);
+  border-radius: 14px;
+  padding: 3.75rem 3.25rem 3rem;
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.65),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.45);
+  overflow: hidden;
+}
+
+/* Red-and-Gold Vertical Accent Ribbon on Top-Left Header */
+.header-accent-ribbon {
+  position: absolute;
+  top: 0;
+  left: 38px;
+  width: 24px;
+  height: 82px;
+  display: flex;
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.16));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+
+.ribbon-crimson {
+  width: 68%;
+  height: 100%;
+  background: linear-gradient(180deg, #A3202A 0%, var(--crimson-ribbon) 100%);
+}
+
+.ribbon-gold {
+  width: 32%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-antique) 100%);
+}
+
+/* Double-Line Stationery Frame */
+.cotton-inner-border {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(201, 162, 75, 0.42);
+  border-radius: 9px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cotton-inner-border::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(142, 27, 36, 0.14);
+  border-radius: 6px;
+}
+
+/* Center Background Watermark (Middle of the Site) */
+.center-msk-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.065;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.center-msk-watermark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Foreground Card Content */
+.card-content {
+  position: relative;
+  z-index: 3;
+}
+
+.card-header {
+  text-align: center;
+  padding-top: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.host-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate-ink);
+  margin-bottom: 0.85rem;
+}
+
+.psf-monogram-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  background: var(--navy-velvet);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.summit-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.4vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: 0.05em;
+  color: var(--charcoal-ink);
+  margin-bottom: 0.5rem;
+}
+
+.summit-tagline {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-weight: 600;
+  color: var(--crimson-ribbon);
+}
+
+.ornamental-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ornamental-rule span {
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+}
+
+.ornamental-rule i {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--gold-antique);
+}
+
+/* Invitation Letter Body */
+.invitation-letter {
+  max-width: 660px;
+  margin: 0 auto 2.25rem;
+}
+
+.guest-salutation {
+  font-family: var(--font-editorial);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--navy-velvet);
+  margin-bottom: 1rem;
+}
+
+.letter-paragraph {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.82;
+  color: var(--charcoal-ink);
+  margin-bottom: 1.15rem;
+}
+
+.letter-paragraph strong {
+  color: #11100E;
+  font-weight: 600;
+}
+
+/* Theme Callout Box */
+.theme-callout-box {
+  margin: 1.65rem 0;
+  padding: 1.45rem 1.65rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-left: 4px solid var(--crimson-ribbon);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.theme-label {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.35rem;
+}
+
+.theme-heading {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 700;
+  color: var(--navy-velvet);
+  margin-bottom: 0.5rem;
+}
+
+.theme-summary {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--slate-ink);
+}
+
+/* Unified Venue, Schedule & Host Concierge Block */
+.concierge-block {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(201, 162, 75, 0.45);
+}
+
+.concierge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: rgba(15, 31, 51, 0.04);
+  border: 1px solid rgba(15, 31, 51, 0.12);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.35rem;
+}
+
+.concierge-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.concierge-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson-ribbon);
+}
+
+.concierge-value {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--charcoal-ink);
+  line-height: 1.25;
+}
+
+.concierge-sub {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--muted-ink);
+}
+
+/* Concierge Utility Actions (Google Maps + .ics Calendar Only) */
+.concierge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.editorial-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.editorial-action-btn.primary-gold {
+  background: var(--navy-velvet);
+  color: #FAF6EE;
+  border: 1px solid var(--gold-antique);
+  box-shadow: 0 6px 16px rgba(15, 31, 51, 0.22);
+}
+
+.editorial-action-btn.primary-gold:hover {
+  background: #162E4D;
+  transform: translateY(-1px);
+}
+
+.editorial-action-btn.secondary-outline {
+  background: #FFFFFF;
+  color: var(--navy-velvet);
+  border: 1px solid rgba(15, 31, 51, 0.28);
+}
+
+.editorial-action-btn.secondary-outline:hover {
+  background: var(--ivory-warm);
+  border-color: var(--gold-antique);
+  transform: translateY(-1px);
+}
+
+/* Host Sign-Off & Calligraphic Signature */
+.host-signoff-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+}
+
+.warmly-yours {
+  display: block;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--slate-ink);
+  margin-bottom: 0.2rem;
+}
+
+.calligraphic-signature {
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  color: var(--navy-velvet);
+  margin-bottom: 0.25rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.9s ease 0.5s, transform 0.9s ease 0.5s;
+}
+
+.invitation-showcase.is-visible .calligraphic-signature {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.host-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--charcoal-ink);
+}
+
+.host-designation {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--slate-ink);
+}
+
+.host-phone {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--muted-ink);
+  margin-top: 0.15rem;
+}
+
+.host-phone a {
+  color: var(--navy-velvet);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.host-phone a:hover {
+  text-decoration: underline;
+}
+
+.embossed-chapter-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter-seal-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(201, 162, 75, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-deep);
+  background: rgba(201, 162, 75, 0.07);
+}
+
+.chapter-seal-ring span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.chapter-seal-ring small {
+  font-family: var(--font-ui);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spaci
